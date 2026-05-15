@@ -1,0 +1,140 @@
+*, ::before, ::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #f1f1f1;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 20, 0.92);
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.overlay.loading {
+  opacity: 1;
+  visibility: visible;
+}
+
+.overlay:not(.loading) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.overlay img.char {
+  width: 120px;
+}
+
+/* Titre */
+h1 {
+  padding: 20px;
+  text-align: center;
+  background: rgba(0,0,0,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+}
+
+/* Bloc actuel */
+.bloc-logo-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 30px 20px;
+  flex-wrap: wrap;
+}
+
+.bloc-logo img.logo-meteo {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+}
+
+.bloc-info {
+  text-align: center;
+}
+
+.temps {
+  font-size: 2.1rem;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+
+.temperature {
+  font-size: 4.2rem;
+  font-weight: bold;
+  margin: 8px 0;
+}
+
+.localisation {
+  font-size: 1.6rem;
+  opacity: 0.9;
+}
+
+/* Grilles prévisions */
+.heure-bloc-prevision,
+.jour-prevision-bloc {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 1px;
+  background: rgba(0,0,0,0.15);
+  padding: 1px;
+}
+
+.bloc-h, .bloc-j {
+  background: rgba(255,255,255,0.08);
+  padding: 12px 8px;
+  text-align: center;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  font-size: 1.1rem;
+}
+
+.bloc-h .heure-nom-prevision,
+.jour-prevision-nom {
+  font-weight: bold;
+  opacity: 0.9;
+}
+
+.icone-petite {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin: 6px auto;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .bloc-logo-info {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .temperature { font-size: 3.4rem; }
+  .temps, .localisation { font-size: 1.6rem; }
+}

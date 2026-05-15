@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Petite appli Météo</title>
+  <link rel="icon" href="res/jour/01d.svg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="meteo.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <div class="overlay loading">
+      <img class="char" src="res/chargement/circles.svg" alt="Animation de chargement">
+    </div>
+
+    <h1>Application Météo</h1>
+
+    <div class="bloc-logo-info">
+      <div class="bloc-logo">
+        <img 
+          class="logo-meteo" 
+          src="" 
+          alt="Icône météo actuelle" 
+          width="140" 
+          height="140"
+          loading="eager"
+        >
+      </div>
+      <div class="bloc-info">
+        <p class="temps">—</p>
+        <p class="temperature">— °C</p>
+        <p class="localisation">Recherche de votre position…</p>
+      </div>
+    </div>
+
+    <div class="heure-bloc-prevision"></div>
+
+    <div class="jour-prevision-bloc"></div>
+
+  </div>
+
+  <script src="meteo.js"></script>
+</body>
+</html>
